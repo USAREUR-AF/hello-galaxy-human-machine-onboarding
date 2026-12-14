@@ -74,18 +74,34 @@ Every scenario README stands on its own; read them in order the first time.
 
 ## Run the proof
 
-```
-bin/hg-onboard list                     # the scenarios, in order
-bin/hg-onboard all --offline            # the whole walkthrough, no goatnet needed
-bin/hg-onboard 00-orient                # start here
-bin/hg-onboard 04-see-the-custody       # read-only, runs against the goatnet you are using
-bin/hg-onboard 02-onboard-a-machine --for-real   # actually mint (operator profile)
+In Bash, list the available scenarios and preview their commands without
+connecting to a goatnet.
+
+```bash
+bin/hg-onboard list
+bin/hg-onboard all --offline
 ```
 
-`--env <ctx>` targets a goat context (default: the active one). An operator profile enrolling on someone else's behalf adds `--custodian <handle>`. Read steps run
-against it; WRITE steps are *shown* by default and only *executed* with
-`--for-real` against a real operator profile (use throwaway handles, and retire
-them with scenario 05 when done).
+The walkthrough shows the commands without running them.
+
+### Read from a live context
+
+With the `goat` CLI configured, the following read steps contact
+the active context. Use `--env <ctx>` after the scenario name to choose
+another context. Confirm which context you are using before continuing.
+
+```bash
+bin/hg-onboard 00-orient
+bin/hg-onboard 04-see-the-custody
+```
+
+### Operator enrollment
+
+By default, the scripts display write commands. The `--for-real` flag
+executes them. For example, `bin/hg-onboard 02-onboard-a-machine --for-real`
+creates a real identity and requires an operator profile. An operator enrolling on someone else's behalf
+also supplies `--custodian <handle>`.
+For a test, use a disposable handle and retire it with scenario 05.
 
 ## The scenarios — each a recipe
 
